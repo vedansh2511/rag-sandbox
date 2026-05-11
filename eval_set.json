@@ -1,0 +1,77 @@
+[
+  {
+    "query": "What does RAG stand for?",
+    "relevant_documents": ["rag"],
+    "category": "acronym"
+  },
+  {
+    "query": "What is BM25 and what is it good at?",
+    "relevant_documents": ["bm25"],
+    "category": "acronym"
+  },
+  {
+    "query": "What is HNSW used for?",
+    "relevant_documents": ["vector-databases"],
+    "category": "acronym"
+  },
+  {
+    "query": "What changed in Python 3.12?",
+    "relevant_documents": ["python-3-12-changes"],
+    "category": "version-string"
+  },
+  {
+    "query": "What new features did Postgres 16 add?",
+    "relevant_documents": ["postgres-16-release-notes"],
+    "category": "version-string"
+  },
+  {
+    "query": "What is pgvector?",
+    "relevant_documents": ["vector-databases"],
+    "category": "named-entity"
+  },
+  {
+    "query": "How can a language model keep its knowledge current after training?",
+    "relevant_documents": ["rag"],
+    "category": "paraphrase"
+  },
+  {
+    "query": "How does Python run many slow network calls at the same time without using threads?",
+    "relevant_documents": ["python-asyncio"],
+    "category": "paraphrase"
+  },
+  {
+    "query": "How do I declare a small immutable value-holding object in Python?",
+    "relevant_documents": ["dataclasses"],
+    "category": "paraphrase"
+  },
+  {
+    "query": "What's the difference between a bi-encoder and a cross-encoder?",
+    "relevant_documents": ["cross-encoders"],
+    "category": "semantic"
+  },
+  {
+    "query": "Why do production retrieval systems combine lexical and semantic search?",
+    "relevant_documents": ["hybrid-search-rationale"],
+    "category": "semantic"
+  },
+  {
+    "query": "When should chunking respect document headings?",
+    "relevant_documents": ["chunking-strategies"],
+    "category": "semantic"
+  },
+  {
+    "query": "What is self-attention and which architecture introduced it?",
+    "relevant_documents": ["transformers"],
+    "category": "semantic"
+  },
+  {
+    "query": "Why is dense vector retrieval bad at exact-match queries?",
+    "relevant_documents": ["hybrid-search-rationale", "bm25"],
+    "category": "semantic"
+  },
+  {
+    "query": "What are Python type hints used for in modern codebases?",
+    "relevant_documents": ["python-typing"],
+    "category": "semantic"
+  }
+]
