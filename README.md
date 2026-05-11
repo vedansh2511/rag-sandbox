@@ -6,25 +6,49 @@ A small, production-shaped RAG system that compares chunking strategies, hybrid 
 
 ```mermaid
 flowchart LR
-    subgraph Ingest
-        MD[Markdown docs] --> CH[Chunker<br/>recursive | semantic]
-        CH --> EMB[bge-small-en-v1.5<br/>384 dims]
-        EMB --> PG[(Postgres + pgvector)]
+    classDef ingest fill:#E8F1FF,stroke:#3B82F6,stroke-width:1px,color:#1E3A8A;
+    classDef store  fill:#FEF3C7,stroke:#D97706,stroke-width:1px,color:#78350F;
+    classDef retr   fill:#ECFDF5,stroke:#10B981,stroke-width:1px,color:#065F46;
+    classDef rerank fill:#FCE7F3,stroke:#DB2777,stroke-width:1px,color:#831843;
+    classDef gen    fill:#EDE9FE,stroke:#7C3AED,stroke-width:1px,color:#4C1D95;
+    classDef io     fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#0F172A;
+
+    subgraph Ingest["📥 Ingest"]
+        direction LR
+        MD["Markdown docs"]:::io
+        CH["Chunker<br/><i>recursive · semantic</i>"]:::ingest
+        EMB["bge-small-en-v1.5<br/><i>384 dims</i>"]:::ingest
+        MD --> CH --> EMB
     end
-    subgraph Query
-        Q[User query] --> R{Retriever}
-        R --> VEC[Vector<br/>pgvector cosine]
-        R --> BM[BM25<br/>rank_bm25]
-        VEC --> RRF[RRF k=60]
+
+    PG[("Postgres<br/>+ pgvector")]:::store
+    EMB --> PG
+
+    subgraph Query["🔎 Query"]
+        direction LR
+        Q["User query"]:::io
+        R{{"Retriever"}}:::retr
+        VEC["Vector<br/><i>pgvector cosine</i>"]:::retr
+        BM["BM25<br/><i>rank_bm25</i>"]:::retr
+        RRF["RRF<br/><i>k = 60</i>"]:::retr
+        RR{{"rerank?"}}:::rerank
+        XENC["Cross-encoder<br/><i>ms-marco-MiniLM-L-6-v2</i>"]:::rerank
+        GEN["Gemini 2.5 Flash<br/><i>grounded + cited</i>"]:::gen
+        A["Answer + citations"]:::io
+
+        Q --> R
+        R --> VEC
+        R --> BM
+        VEC --> RRF
         BM --> RRF
-        RRF --> RR{rerank?}
-        RR -- yes --> XENC[Cross-encoder<br/>ms-marco-MiniLM-L-6-v2]
+        RRF --> RR
+        RR -- yes --> XENC --> GEN
         RR -- no --> GEN
-        XENC --> GEN[Gemini 2.5 Flash<br/>grounded + cited]
-        GEN --> A[Answer + citations]
+        GEN --> A
     end
-    PG -.-> VEC
-    PG -.-> BM
+
+    PG -. "lookup" .-> VEC
+    PG -. "lookup" .-> BM
 ```
 
 ## Quick start
