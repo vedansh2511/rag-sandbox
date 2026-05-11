@@ -1,4 +1,4 @@
-# rag-sandbox
+# RAG Sandbox
 
 A small, production-shaped RAG system that compares chunking strategies, hybrid retrieval (BM25 + dense vectors fused with RRF), and a cross-encoder reranker on a hand-labeled eval set. Built to make retrieval engineering decisions visible — not to be a framework.
 
